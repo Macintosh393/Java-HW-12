@@ -11,18 +11,28 @@ public class TicketCrudService {
     private PlanetCrudService planetCrudService = new PlanetCrudService();
 
     public void saveTicket(Ticket ticket) {
+        if (ticket.getClient() == null) {
+            throw new IllegalArgumentException("Ticket must have a client.");
+        }
         Client client = clientCrudService.findClientById(ticket.getClient().getId());
-        Planet fromPlanet = planetCrudService.findPlanetById(ticket.getFromPlanet().getId());
-        Planet toPlanet = planetCrudService.findPlanetById(ticket.getToPlanet().getId());
-
         if (client == null) {
-            throw new RuntimeException("Client should be an existing client from database");
+            throw new IllegalArgumentException("Client must exist in the database.");
         }
+
+        if (ticket.getFromPlanet() == null || ticket.getFromPlanet().getId() == null) {
+            throw new IllegalArgumentException("Ticket must have a departure planet.");
+        }
+        Planet fromPlanet = planetCrudService.findPlanetById(ticket.getFromPlanet().getId());
         if (fromPlanet == null) {
-            throw new RuntimeException("Planet should be an existing planet from database");
+            throw new IllegalArgumentException("Departure planet must exist in the database.");
         }
+
+        if (ticket.getToPlanet() == null || ticket.getToPlanet().getId() == null) {
+            throw new IllegalArgumentException("Ticket must have a destination planet.");
+        }
+        Planet toPlanet = planetCrudService.findPlanetById(ticket.getToPlanet().getId());
         if (toPlanet == null) {
-            throw new RuntimeException("Planet should be an existing planet from database");
+            throw new IllegalArgumentException("Destination planet must exist in the database.");
         }
 
         ticketDAO.save(ticket);
@@ -33,18 +43,28 @@ public class TicketCrudService {
     }
 
     public void updateTicket(Ticket ticket) {
+        if (ticket.getClient() == null) {
+            throw new IllegalArgumentException("Ticket must have a client.");
+        }
         Client client = clientCrudService.findClientById(ticket.getClient().getId());
-        Planet fromPlanet = planetCrudService.findPlanetById(ticket.getFromPlanet().getId());
-        Planet toPlanet = planetCrudService.findPlanetById(ticket.getToPlanet().getId());
-
         if (client == null) {
-            throw new RuntimeException("Client should be an existing client from database");
+            throw new IllegalArgumentException("Client must exist in the database.");
         }
+
+        if (ticket.getFromPlanet() == null || ticket.getFromPlanet().getId() == null) {
+            throw new IllegalArgumentException("Ticket must have a departure planet.");
+        }
+        Planet fromPlanet = planetCrudService.findPlanetById(ticket.getFromPlanet().getId());
         if (fromPlanet == null) {
-            throw new RuntimeException("Planet should be an existing planet from database");
+            throw new IllegalArgumentException("Departure planet must exist in the database.");
         }
+
+        if (ticket.getToPlanet() == null || ticket.getToPlanet().getId() == null) {
+            throw new IllegalArgumentException("Ticket must have a destination planet.");
+        }
+        Planet toPlanet = planetCrudService.findPlanetById(ticket.getToPlanet().getId());
         if (toPlanet == null) {
-            throw new RuntimeException("Planet should be an existing planet from database");
+            throw new IllegalArgumentException("Destination planet must exist in the database.");
         }
 
         ticketDAO.update(ticket);

@@ -74,10 +74,17 @@ public class Main {
 
         ticketCrudService.saveTicket(newTicket);
 
-        System.out.printf("Successfully created a new ticket. Client name: %s, Departs from: %s, Headed to: %s\n", newTicket.getClient().getName(), newTicket.getFromPlanet(), newTicket.getToPlanet());
+        newTicket = ticketCrudService.findTicketById(newTicket.getId());
+
+        System.out.printf("Successfully created a new ticket. Client name: %s, Departs from: %s, Headed to: %s\n",
+                newTicket.getClient().getName(),
+                newTicket.getFromPlanet(),
+                newTicket.getToPlanet());
 
 
         System.out.println("======================Test=End=====================");
+
+        HibernateUtil.getInstance().close();
     }
 
     private static void runMigrations() {
