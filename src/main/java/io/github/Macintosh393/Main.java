@@ -1,5 +1,9 @@
 package io.github.Macintosh393;
 
+import io.github.Macintosh393.entities.Client;
+import io.github.Macintosh393.entities.Planet;
+import io.github.Macintosh393.service.ClientCrudService;
+import io.github.Macintosh393.service.PlanetCrudService;
 import org.flywaydb.core.Flyway;
 
 import java.io.IOException;
@@ -9,6 +13,15 @@ import java.util.Properties;
 public class Main {
     public static void main(String[] args) {
         runMigrations();
+
+        ClientCrudService clientCrudService = new ClientCrudService();
+        PlanetCrudService planetCrudService = new PlanetCrudService();
+
+        Client client = clientCrudService.findClientById(2L);
+        Planet planet = planetCrudService.findPlanetById("EAR");
+
+        System.out.println("Found client: " + client.getName());
+        System.out.println("Found planet:" + planet.getName());
     }
 
     private static void runMigrations() {

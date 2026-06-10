@@ -1,5 +1,7 @@
 .idea/
 .gradle/
+mydb.mv.db
+mydb.trace.db
 
 .gradle
 build/
