@@ -1,16 +1,14 @@
-INSERT INTO clients (id, name) VALUES
-(1, 'Don Cerro'),
-(2, 'Ambrosius Arkcoll'),
-(3, 'Cameron Stigger'),
-(4, 'Caitlin Lillegard'),
-(5, 'Saundra Thiem'),
-(6, 'Gerry Breissan'),
-(7, 'Courtney Harefoot'),
-(8, 'Karina Coggings'),
-(9, 'Hilliary Frediani'),
-(10, 'Lennie Alchin');
-
-ALTER TABLE clients ALTER COLUMN id RESTART WITH 11;
+INSERT INTO clients (name) VALUES
+('Lennie Alchin'),
+('Don Cerro'),
+('Ambrosius Arkcoll'),
+('Cameron Stigger'),
+('Caitlin Lillegard'),
+('Saundra Thiem'),
+('Gerry Breissan'),
+('Courtney Harefoot'),
+('Karina Coggings'),
+('Hilliary Frediani');
 
 INSERT INTO planets (id, name) VALUES
 ('MER', 'Mercury'),

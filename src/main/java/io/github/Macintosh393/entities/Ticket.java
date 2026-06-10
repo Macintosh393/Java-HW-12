@@ -11,6 +11,7 @@ import java.time.OffsetDateTime;
 @Data
 public class Ticket {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
     @CreationTimestamp
